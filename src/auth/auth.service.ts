@@ -4,6 +4,7 @@ import {JwtService} from "@nestjs/jwt";
 import * as bcrypt from 'bcrypt';
 import {RegisterDto} from "./dto/auth.dto";
 import {Prisma} from "@prisma/client";
+import {ErrorCode} from "../common/error-code";
 
 @Injectable()
 export class AuthService {
@@ -56,11 +57,11 @@ export class AuthService {
         } catch (error) {
             if (error instanceof Prisma.PrismaClientKnownRequestError) {
                 if (error.code === 'P2002') {
-                    throw new ConflictException('이미 사용 중인 이메일입니다.');
+                    throw new ConflictException(ErrorCode.ALREADY_DATA);
                 }
             }
 
-            throw new InternalServerErrorException('회원가입 처리 중 오류가 발생했습니다.');
+            throw new InternalServerErrorException(ErrorCode.FAIL);
         }
     }
 }

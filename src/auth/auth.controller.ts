@@ -3,6 +3,7 @@ import { AuthService } from './auth.service';
 import {JwtAuthGuard} from "./jwt-auth.guard";
 import {PrismaService} from "../prisma/prisma.service";
 import {LoginDto, RegisterDto, UpdateProfileDto} from "./dto/auth.dto";
+import {ErrorCode} from "../common/error-code";
 
 @Controller('auth')
 export class AuthController {
@@ -20,7 +21,7 @@ export class AuthController {
   async login(@Body() loginDto: LoginDto) {
     const user = await this.authService.validateUser(loginDto.email, loginDto.password);
     if (!user) {
-      throw new UnauthorizedException('이메일 또는 비밀번호가 잘못되었습니다.');
+      throw new UnauthorizedException(ErrorCode.NO_PASSWORD_MATCH);
     }
     return this.authService.login(user);
   }
